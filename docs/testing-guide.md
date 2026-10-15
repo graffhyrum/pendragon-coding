@@ -27,6 +27,7 @@ Tests follow standard `describe`/`it` block structure with `expect()` matchers:
 
 ```typescript
 import { describe, expect, it } from 'bun:test';
+
 import { getEntries } from './entries';
 
 describe('getEntries', () => {

@@ -75,12 +75,12 @@ Minimal example (verified locally)
   - Path: tests/sample.test.ts
   - Content:
     `import { describe, it, expect } from 'bun:test';
-function add(a: number, b: number) { return a + b; }
-describe('sample math', () => {
-  it('adds two numbers', () => {
+    function add(a: number, b: number) { return a + b; }
+    describe('sample math', () => {
+    it('adds two numbers', () => {
     expect(add(2, 3)).toBe(5);
-  });
-});`
+    });
+    });`
 - Command executed: bun test
 - Observed: 1 pass, 0 fail using Bun v1.2.20. After validation, the temporary file was deleted to keep the repo clean.
 

@@ -197,15 +197,15 @@ The green color scheme used throughout the site comes from Tailwind's built-in g
 
 ```toml
 [build]
-	command = "bun run build"
-	publish = "dist"
-	ignore = "exit 0"
+command = "bun run build"
+publish = "dist"
+ignore = "exit 0"
 
 [context.production]
-	ignore = "exit 0"
+ignore = "exit 0"
 
 [context.branch-deploy]
-	ignore = "exit 0"
+ignore = "exit 0"
 ```
 
 | Setting                 | Value           | Purpose                                                                 |

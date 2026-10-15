@@ -13,7 +13,7 @@ Example mimicking default “skip only if repo unchanged between commits”:
 
 ```toml
 [build]
-	ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF"
+ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF"
 ```
 
 Scope paths after `$COMMIT_REF` if only certain directories should affect builds.
