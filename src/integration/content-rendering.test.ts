@@ -22,6 +22,23 @@ async function fetchPage(path: string): Promise<string> {
 
 async function isServerRunning(): Promise<boolean> {
 	try {
+		// Probe the port first using Bun.connect to avoid a noisy fetch stack trace
+		// when no server is listening (common in CI / local test runs).
+		const socket = await Bun.connect({
+			hostname: '127.0.0.1',
+			port: 4321,
+			socket: {
+				data() {},
+				open() {},
+				error() {},
+				close() {},
+			},
+		});
+		socket.end();
+	} catch {
+		return false;
+	}
+	try {
 		const res = await fetch(BASE_URL, { signal: AbortSignal.timeout(1000) });
 		return res.ok;
 	} catch {

@@ -12,7 +12,7 @@ export default defineConfig({
 	},
 	reporter: [['html', { open: 'never' }], ['list']],
 	webServer: {
-		command: `bun run build && bunx astro preview --port ${port}`,
+		command: `bun run build && bunx astro preview --port ${port} && sleep infinity`,
 		url: baseURL,
 		reuseExistingServer: false,
 	},
