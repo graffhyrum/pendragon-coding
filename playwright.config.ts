@@ -14,6 +14,6 @@ export default defineConfig({
 	webServer: {
 		command: `bun run build && bunx astro preview --port ${port} && sleep infinity`,
 		url: baseURL,
-		reuseExistingServer: false,
+		reuseExistingServer: true,
 	},
 });
