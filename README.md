@@ -10,8 +10,8 @@ A portfolio website for Joshua Pendragon (SDET), built with Astro. Features a bl
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) (JavaScript runtime and package manager)
-- [Node.js](https://nodejs.org/) 24+ (for the portless dev proxy CLI)
+- [Bun](https://bun.sh/) canary (`.bun-version`). JavaScript runtime and package manager. `engines.bun` is `>=1.4.3`.
+- [Node.js](https://nodejs.org/) 24+ (Astro's CLI and the portless dev proxy)
 - OpenSSL (Windows: `winget install -e --id ShiningLight.OpenSSL.Dev`; the installer often does **not** add `C:\Program Files\OpenSSL-Win64\bin` to PATH — `bun run dev` prepends it automatically, or add it permanently and restart the terminal)
 
 ### Install and Run
@@ -26,13 +26,23 @@ The dev server is available at **https://pendragon-coding.localhost** (HTTPS via
 
 To run Astro without the proxy: `PORTLESS=0 bun run dev:app` (plain `http://localhost:4321`).
 
-### Quality Check
+### Quality gate
 
 ```bash
-bun vet
+bun run vet
 ```
 
-Runs TypeScript type checking, oxlint linting, oxfmt formatting, and all tests in one command.
+`bun run vet` is the single gate. It runs, in order:
+
+1. `bun typecheck` — `tsc --noEmit`
+2. `bun check` — oxlint, then oxfmt
+3. `bun test` — unit tests
+4. `bun audit` — npm advisory registry (needs network)
+5. `bun test:e2e` — Playwright against a production preview
+
+`postinstall` sets `core.hooksPath` to `githooks`. Pre-commit lints and checks formatting on staged files. Pre-push runs `bun run vet` when the push updates the default branch.
+
+GitHub Actions [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `bun run vet` on a push to `main` and on `workflow_dispatch`. It does not run on pull requests. Production deploys stay on `release.yml` and `deploy.yml`.
 
 ## Built with
 

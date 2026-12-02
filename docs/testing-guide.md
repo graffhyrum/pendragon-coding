@@ -64,29 +64,31 @@ describe('getEntries', () => {
 
 The project has two quality checkpoints:
 
-### `bun vet` (development)
+### `bun run vet` (the gate)
 
 Runs the full quality suite:
 
 ```
-bun typecheck && bun check && bun test
+bun typecheck && bun check && bun test && bun audit && bun test:e2e
 ```
 
-- `bun typecheck` -- TypeScript compiler check (`tsgo --noEmit`)
+- `bun typecheck` -- TypeScript compiler check (`tsc --noEmit`)
 - `bun check` -- oxlint linting and oxfmt formatting
-- `bun test` -- all test suites
+- `bun test` -- unit tests (`bunfig.toml` root is the repo; `src/e2e` is ignored)
+- `bun audit` -- npm advisory registry
+- `bun test:e2e` -- Playwright (`src/e2e/**/*.spec.ts`) against `astro preview`
 
-Use `bun vet` as the primary command to verify code health during development.
+Use `bun run vet` as the primary command to verify code health. Pre-commit checks lint and format on staged files. Pre-push runs this gate when pushing the default branch. `.github/workflows/ci.yml` runs it on push to `main` and on `workflow_dispatch`.
 
-### `prebuild` (CI / build)
+### `prebuild` (production build)
 
 Runs before every production build:
 
 ```
-tsgo --noEmit && bunx astro check
+tsc --noEmit && bunx astro check
 ```
 
-This validates types and Astro templates but does **not** run tests. Tests are expected to pass via `bun vet` before pushing.
+This validates types and Astro templates. The deploy workflow does not replace `bun run vet`.
 
 ## Testing Opportunities
 

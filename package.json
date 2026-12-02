@@ -23,26 +23,27 @@
 		"test:e2e": "bunx playwright test",
 		"security": "bun audit",
 		"fastvet": "bun typecheck && bun check && bun test && bun audit",
-		"vet": "bun fastvet && bun test:e2e"
+		"vet": "bun fastvet && bun test:e2e",
+		"postinstall": "bun scripts/postinstall.ts"
 	},
 	"dependencies": {
-		"@astrojs/check": "^0.9.10",
-		"@tailwindcss/vite": "^4.3.3"
+		"@astrojs/check": "^0.9.12",
+		"@tailwindcss/vite": "^4.3.5"
 	},
 	"devDependencies": {
-		"@axe-core/playwright": "^4.14.0",
-		"@changesets/cli": "^3.0.3",
-		"@happy-dom/global-registrator": "^21.0.1",
-		"@playwright/test": "^1.64.1",
-		"@types/bun": "^1.4.3",
+		"@axe-core/playwright": "^4.14.1",
+		"@changesets/cli": "^3.1.0",
+		"@happy-dom/global-registrator": "^21.0.4",
+		"@playwright/test": "^1.65.2",
+		"@types/bun": "^1.4.5",
 		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
-		"astro": "^7.4.0",
-		"caniuse-lite": "^1.0.30001816",
-		"happy-dom": "^21.0.1",
+		"astro": "^7.4.14",
+		"caniuse-lite": "^1.0.30001829",
+		"happy-dom": "^21.0.4",
 		"oxfmt": "0.73.0",
 		"oxlint": "1.88.0",
-		"portless": "^0.15.8",
-		"tailwindcss": "^4.3.3",
+		"portless": "^0.15.13",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3"
 	},
 	"overrides": {
@@ -50,7 +51,7 @@
 		"defu": ">=6.1.5",
 		"devalue": ">=5.8.1",
 		"esbuild": ">=0.28.1",
-		"fast-uri": ">=3.1.5 <4",
+		"fast-uri": ">=3.1.9 <4",
 		"js-yaml": ">=4.3.1 <5",
 		"mdast-util-to-hast": ">=13.2.1",
 		"nanoid": ">=3.3.16 <4",
@@ -60,10 +61,11 @@
 		"sharp": ">=0.35.0",
 		"svgo": ">=4.0.2",
 		"vite": ">=8.0.13",
-		"ws": ">=8.21.0",
+		"ws": ">=8.23.0",
 		"yaml": ">=2.8.3"
 	},
 	"engines": {
+		"bun": ">=1.4.3",
 		"node": ">=24"
 	},
 	"portless": {
