@@ -35,12 +35,14 @@ bun run vet
 `bun run vet` is the single gate. It runs, in order:
 
 1. `bun typecheck` — `tsc --noEmit`
-2. `bun check` — oxlint, then oxfmt
+2. `bun check` — oxlint without `--fix`, then `oxfmt --check`
 3. `bun test` — unit tests
 4. `bun audit` — npm advisory registry (needs network)
 5. `bun test:e2e` — Playwright against a production preview
 
-`postinstall` sets `core.hooksPath` to `githooks`. Pre-commit lints and checks formatting on staged files. Pre-push runs `bun run vet` when the push updates the default branch.
+The gate does not rewrite files. `bun run fix` applies oxlint fixes and oxfmt formatting locally.
+
+`postinstall` sets `core.hooksPath` to `githooks` and skips that step when `git` is missing. Pre-commit reads staged paths with `git diff -z` and checks the index blobs. Pre-push runs `bun run vet` on the local object id from stdin when the push updates the default branch.
 
 GitHub Actions [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `bun run vet` on a push to `main` and on `workflow_dispatch`. It does not run on pull requests. Production deploys stay on `release.yml` and `deploy.yml`.
 

@@ -70,12 +70,12 @@ flowchart TD
 
 ### ci.yml
 
-| Field       | Value                                                                                                                    |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Trigger** | Push to `main`, and manual `workflow_dispatch`. No pull-request trigger.                                                 |
-| **Runner**  | Ubuntu latest                                                                                                            |
-| **Steps**   | Checkout -> Setup Node 24 -> Setup Bun canary -> `bun install --frozen-lockfile` -> Playwright Chromium -> `bun run vet` |
-| **Deploy**  | None. This workflow does not call `deploy.yml`.                                                                          |
+| Field       | Value                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger** | Push to `main`, and manual `workflow_dispatch`. No pull-request trigger.                                                                                                  |
+| **Runner**  | Ubuntu latest                                                                                                                                                             |
+| **Steps**   | Checkout -> Setup Node 24 -> Setup Bun canary -> `bun install --frozen-lockfile` -> Playwright Chromium -> `bun run vet` (check-only: no `oxlint --fix`, `oxfmt --check`) |
+| **Deploy**  | None. This workflow does not call `deploy.yml`.                                                                                                                           |
 
 ## Pre-build Checks
 

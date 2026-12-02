@@ -73,12 +73,12 @@ bun typecheck && bun check && bun test && bun audit && bun test:e2e
 ```
 
 - `bun typecheck` -- TypeScript compiler check (`tsc --noEmit`)
-- `bun check` -- oxlint linting and oxfmt formatting
+- `bun check` -- oxlint without `--fix`, then `oxfmt --check`
 - `bun test` -- unit tests (`bunfig.toml` root is the repo; `src/e2e` is ignored)
 - `bun audit` -- npm advisory registry
 - `bun test:e2e` -- Playwright (`src/e2e/**/*.spec.ts`) against `astro preview`
 
-Use `bun run vet` as the primary command to verify code health. Pre-commit checks lint and format on staged files. Pre-push runs this gate when pushing the default branch. `.github/workflows/ci.yml` runs it on push to `main` and on `workflow_dispatch`.
+`bun run vet` does not rewrite files. `bun run fix` applies oxlint fixes and oxfmt formatting locally. Pre-commit checks the staged index (`git diff -z`), not the unstaged worktree. Pre-push runs this gate on the local object id from stdin when that push updates the default branch. `.github/workflows/ci.yml` runs `bun run vet` on push to `main` and on `workflow_dispatch`.
 
 ### `prebuild` (production build)
 
