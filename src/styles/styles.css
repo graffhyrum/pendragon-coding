@@ -470,7 +470,7 @@ p {
 }
 
 .testimonial-quote-text {
-    @apply border-l-3 border-green-500/60 pl-4 mt-2 dark:border-green-600/50;
+    @apply mt-2 rounded-lg bg-green-50/70 dark:bg-green-950/40 px-4 py-3;
 }
 
 /* --- Bookshelf card styles --- */

@@ -16,7 +16,7 @@ const { pageTitle = 'Blog', description, items } = Astro.props;
 <div class="text-xl">
 	<p>{description}</p>
 </div>
-<div id="blog-sort-controls" class="flex gap-2 mt-4 mb-2" aria-label="Sort posts by">
+<div id="blog-sort-controls" class="flex gap-2 mt-4 mb-2" role="group" aria-label="Sort posts by">
 	<button type="button" data-sort="date" aria-pressed="true" class="blog-sort-btn">
 		Newest first
 	</button>
