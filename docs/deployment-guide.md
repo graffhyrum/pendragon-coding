@@ -68,24 +68,33 @@ flowchart TD
 | **Trigger** | Issue comments containing `/oc` or `/opencode` |
 | **Purpose** | AI code review integration                     |
 
+### ci.yml
+
+| Field       | Value                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trigger** | Push to `main`, and manual `workflow_dispatch`. No pull-request trigger.                                                                                                  |
+| **Runner**  | Ubuntu latest                                                                                                                                                             |
+| **Steps**   | Checkout -> Setup Node 24 -> Setup Bun canary -> `bun install --frozen-lockfile` -> Playwright Chromium -> `bun run vet` (check-only: no `oxlint --fix`, `oxfmt --check`) |
+| **Deploy**  | None. This workflow does not call `deploy.yml`.                                                                                                                           |
+
 ## Pre-build Checks
 
 The `prebuild` script runs automatically before `bun run build`:
 
 ```
-tsgo --noEmit && bunx astro check
+tsc --noEmit && bunx astro check
 ```
 
-- `tsgo --noEmit` -- TypeScript type checking without emitting files
+- `bun typecheck` (`tsc --noEmit`) -- TypeScript type checking without emitting files
 - `bunx astro check` -- Astro-specific template and configuration validation
 
 If either check fails, the build aborts and the deploy does not proceed.
 
 ### RCA: “Node.js v20.20.2 is not supported by Astro” in GitHub Actions
 
-| What the log implies         | What actually failed                                                                                           |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `tsgo --noEmit` printed last | `prebuild` runs `bun typecheck && bunx astro check`. `tsgo` finished; the next step is **`bunx astro check`**. |
+| What the log implies         | What actually failed                                                                                              |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `tsgo --noEmit` printed last | `prebuild` runs `bun typecheck && bunx astro check`. Typecheck finished; the next step is **`bunx astro check`**. |
 
 **Proof (local tree):**
 

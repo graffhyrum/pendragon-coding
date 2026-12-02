@@ -64,29 +64,31 @@ describe('getEntries', () => {
 
 The project has two quality checkpoints:
 
-### `bun vet` (development)
+### `bun run vet` (the gate)
 
 Runs the full quality suite:
 
 ```
-bun typecheck && bun check && bun test
+bun typecheck && bun check && bun test && bun audit && bun test:e2e
 ```
 
-- `bun typecheck` -- TypeScript compiler check (`tsgo --noEmit`)
-- `bun check` -- oxlint linting and oxfmt formatting
-- `bun test` -- all test suites
+- `bun typecheck` -- TypeScript compiler check (`tsc --noEmit`)
+- `bun check` -- oxlint without `--fix`, then `oxfmt --check`
+- `bun test` -- unit tests (`bunfig.toml` root is the repo; `src/e2e` is ignored)
+- `bun audit` -- npm advisory registry
+- `bun test:e2e` -- Playwright (`src/e2e/**/*.spec.ts`) against `astro preview`
 
-Use `bun vet` as the primary command to verify code health during development.
+`bun run vet` does not rewrite files. `bun run fix` applies oxlint fixes and oxfmt formatting locally. Pre-commit checks the staged index (`git diff -z`), not the unstaged worktree. Pre-push runs this gate on the local object id from stdin when that push updates the default branch. `.github/workflows/ci.yml` runs `bun run vet` on push to `main` and on `workflow_dispatch`.
 
-### `prebuild` (CI / build)
+### `prebuild` (production build)
 
 Runs before every production build:
 
 ```
-tsgo --noEmit && bunx astro check
+tsc --noEmit && bunx astro check
 ```
 
-This validates types and Astro templates but does **not** run tests. Tests are expected to pass via `bun vet` before pushing.
+This validates types and Astro templates. The deploy workflow does not replace `bun run vet`.
 
 ## Testing Opportunities
 
