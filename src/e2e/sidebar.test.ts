@@ -35,22 +35,22 @@ describe('sidebar e2e', () => {
 
 	describe('dark mode fix', () => {
 		it('sidebar uses Tailwind dark: classes, not @media prefers-color-scheme', () => {
-			expect(bookshelfHtml).toContain('dark:bg-emerald-900');
-			expect(bookshelfHtml).toContain('dark:border-green-700');
-			expect(bookshelfHtml).toContain('dark:text-green-100');
+			expect(bookshelfHtml).toContain('dark:bg-green-900');
+			expect(bookshelfHtml).toContain('dark:border-green-800');
+			expect(bookshelfHtml).toContain('dark:text-green-400');
 			expect(bookshelfHtml).not.toContain(
 				'@media (prefers-color-scheme: dark)',
 			);
 		});
 
 		it('section links have dark mode classes', () => {
-			expect(bookshelfHtml).toContain('dark:text-green-200');
-			expect(bookshelfHtml).toContain('dark:hover:bg-green-950');
+			expect(bookshelfHtml).toContain('dark:text-green-300');
+			expect(bookshelfHtml).toContain('dark:hover:bg-green-800');
 		});
 
 		it('content links have dark mode classes', () => {
 			expect(bookshelfHtml).toContain('dark:text-green-400');
-			expect(bookshelfHtml).toContain('dark:hover:bg-emerald-900');
+			expect(bookshelfHtml).toContain('dark:hover:bg-green-800');
 		});
 	});
 

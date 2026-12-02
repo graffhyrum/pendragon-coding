@@ -5,20 +5,23 @@ import Navigation from './navigation/Navigation.astro';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header class="relative h-max p-2 sm:p-4 flex flex-col sm:flex-row *:mx-3 items-center">
-	<div class="absolute top-2 right-2 sm:static sm:order-last sm:ml-auto">
+<header class="relative h-max px-4 py-6 sm:px-8 sm:py-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+	<div class="sm:order-last sm:ml-auto">
 		<ThemeToggle />
 	</div>
 	<Picture
-		class="rounded-full w-12 h-12 sm:w-16 sm:h-16 transition-all duration-500 hover:scale-110 hover:rotate-6 hover:shadow-lg hover:shadow-green-500/50"
+		class="rounded-full w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 hover:scale-105 ring-2 ring-green-200 dark:ring-green-800"
 		src={headshot}
 		formats={['avif', 'webp']}
-		widths={[48, 64, 96, 128]}
-		sizes="(max-width: 640px) 48px, 64px"
+		widths={[56, 80, 112, 160]}
+		sizes="(max-width: 640px) 56px, 80px"
 		alt="Headshot of Joshua Pendragon"
 		loading="eager"
 		data-testid="Headshot"
 	/>
-	<h1 class="text-2xl sm:text-4xl max-w-max mt-2 sm:mt-0 text-center sm:text-left delay-100">Joshua Pendragon</h1>
-	<Navigation class="mt-2 sm:mt-0"/>
+	<div class="flex flex-col items-center sm:items-start gap-1">
+		<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-green-900 dark:text-green-100">Joshua Pendragon</h1>
+		<p class="text-sm sm:text-base text-green-800 dark:text-green-400">AI Engineer &amp; Quality Leader</p>
+	</div>
+	<Navigation class="mt-2 sm:mt-0 sm:ml-4"/>
 </header>

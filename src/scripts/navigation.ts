@@ -15,8 +15,10 @@ let lastFailedUrl: string | null = null;
 
 const ACTIVE_CLASSES = [
 	'font-semibold',
+	'bg-green-50',
+	'dark:bg-green-950/50',
 	'text-green-700',
-	'dark:text-green-300',
+	'dark:text-green-400',
 ];
 const TOAST_DURATION_MS = 5000;
 const MAIN_CONTENT_SELECTOR = '#main-content';
