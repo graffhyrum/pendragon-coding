@@ -467,7 +467,13 @@ p {
 /* GitHub Gist embed contrast overrides for WCAG AA */
 .gist .markdown-body,
 .gist .markdown-body p,
-.gist .markdown-body li {
+.gist .markdown-body li,
+.gist .markdown-body h1,
+.gist .markdown-body h2,
+.gist .markdown-body h3,
+.gist .markdown-body h4,
+.gist .markdown-body h5,
+.gist .markdown-body h6 {
     color: #1f2328 !important;
 }
 
