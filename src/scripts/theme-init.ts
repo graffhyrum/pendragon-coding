@@ -41,6 +41,10 @@ export function applyTheme(root: HTMLElement, theme: ThemeMode): void {
 	} else {
 		root.classList.remove(DARK_CLASS);
 	}
+	const meta = root.ownerDocument?.querySelector('meta[name="theme-color"]');
+	if (meta) {
+		meta.setAttribute('content', theme === 'dark' ? '#022c22' : '#f0fdf4');
+	}
 }
 
 export function persistTheme(storage: StorageLike, theme: ThemeMode): void {
@@ -71,8 +75,14 @@ function resolve(){
   return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 }
 function apply(t){
-  if(t==='dark'){document.documentElement.classList.add(DC);}
-  else{document.documentElement.classList.remove(DC);}
+  var m=document.getElementById('theme-color');
+  if(t==='dark'){
+    document.documentElement.classList.add(DC);
+    if(m){m.setAttribute('content','#022c22');}
+  } else {
+    document.documentElement.classList.remove(DC);
+    if(m){m.setAttribute('content','#f0fdf4');}
+  }
 }
 var theme=resolve();
 apply(theme);

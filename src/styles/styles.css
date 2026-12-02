@@ -38,6 +38,19 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+    }
+
+    a,
+    button {
+        touch-action: manipulation;
+    }
+
     *,
     ::after,
     ::before,
@@ -106,8 +119,12 @@ section {
 }
 
 h1, h2 {
-    @apply px-0 py-1 my-2 w-full text-green-900 dark:text-green-100;
+    @apply px-0 py-1 my-2 w-full text-balance text-green-900 dark:text-green-100;
     transition: color 0.3s ease;
+}
+
+[id] {
+    scroll-margin-top: 1rem;
 }
 
 h2 {
@@ -171,7 +188,7 @@ p {
 
 .skill-category-card {
     @apply rounded-xl border border-green-200 dark:border-green-800 bg-white dark:bg-green-900 text-green-900 dark:text-green-100 p-4
-    transition-all duration-300 hover:border-green-500/40 hover:shadow-md;
+    transition-[border-color,box-shadow] duration-300 hover:border-green-500/40 hover:shadow-md;
 }
 
 .skill-category-heading {
@@ -195,7 +212,7 @@ p {
 
 .skill-item {
     @apply flex items-center justify-between gap-2 py-1 px-2
-    rounded-md transition-all duration-200
+    rounded-md transition-colors duration-200
     hover:bg-green-50 dark:hover:bg-green-950/40
     focus-within:bg-green-50 dark:focus-within:bg-green-950/40;
 }
@@ -374,7 +391,7 @@ p {
         bg-white dark:bg-green-900
         border border-green-200 dark:border-green-800
         shadow-sm
-        transition-all duration-300 ease-out;
+        transition-[border-color,box-shadow,transform] duration-300 ease-out;
 }
 
 .card-chrome:hover,
@@ -404,7 +421,7 @@ p {
 }
 
 .card-link {
-    @apply transition-all duration-200 hover:shadow-none
+    @apply transition-[color,box-shadow] duration-200 hover:shadow-none
         focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2
         dark:focus-visible:outline-green-400;
     text-decoration: none !important;
@@ -419,7 +436,9 @@ p {
 .blog-sort-btn {
     @apply text-sm rounded-md px-3 py-1 border transition-colors duration-150
         border-green-300 dark:border-green-700 bg-white dark:bg-green-900 text-green-700 dark:text-green-300
-        hover:bg-green-50 dark:hover:bg-green-800;
+        hover:bg-green-50 dark:hover:bg-green-800
+        focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2
+        dark:focus-visible:outline-green-400;
 }
 
 .blog-sort-btn[aria-pressed='true'] {
@@ -516,7 +535,7 @@ p {
 .share-bar__btn {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-lg
     bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300
-    transition-all duration-200
+    transition-colors duration-200
     hover:bg-green-100 hover:text-green-900 dark:hover:bg-green-900 dark:hover:text-green-200
     focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2;
     text-decoration: none !important;
@@ -533,4 +552,20 @@ p {
 
 .blog-post-content {
     @apply pb-20 lg:pb-0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    ::view-transition-old(main-content),
+    ::view-transition-new(main-content) {
+        animation: none !important;
+    }
 }
