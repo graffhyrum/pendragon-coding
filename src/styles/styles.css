@@ -442,6 +442,13 @@ p {
 }
 
 /* Blog listing sort controls — state via aria-pressed (blog-sort.ts) */
+.btn-outline {
+    @apply border border-line text-green-800 dark:text-green-300
+        hover:border-green-600 hover:text-green-800
+        dark:hover:border-green-500 dark:hover:text-green-300
+        px-5 py-2.5 rounded-lg font-semibold transition-colors duration-200 no-underline;
+}
+
 .blog-sort-btn {
     @apply text-sm rounded-md px-3 py-1 border transition-colors duration-150
         border-line bg-white dark:bg-green-900 text-green-800 dark:text-green-300
