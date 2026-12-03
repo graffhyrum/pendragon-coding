@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 
 const SELECTORS = ['h1', 'header p', 'nav a', 'footer a'];
 
-async function minContrast(page: import('@playwright/test').Page): Promise<number> {
+async function minContrast(
+	page: import('@playwright/test').Page,
+): Promise<number> {
 	return page.evaluate((selectors) => {
 		const canvas = document.createElement('canvas');
 		canvas.width = 1;
@@ -68,6 +70,9 @@ for (const startMode of ['light', 'dark'] as const) {
 		}
 
 		const worst = Math.min(...samples);
-		expect(worst, `worst contrast during toggle: ${worst}`).toBeGreaterThanOrEqual(4.5);
+		expect(
+			worst,
+			`worst contrast during toggle: ${worst}`,
+		).toBeGreaterThanOrEqual(4.5);
 	});
 }
