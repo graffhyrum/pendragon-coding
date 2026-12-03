@@ -36,7 +36,7 @@ describe('sidebar e2e', () => {
 	describe('dark mode fix', () => {
 		it('sidebar uses Tailwind dark: classes, not @media prefers-color-scheme', () => {
 			expect(bookshelfHtml).toContain('dark:bg-green-900');
-			expect(bookshelfHtml).toContain('dark:border-green-800');
+			expect(bookshelfHtml).toContain('border-line');
 			expect(bookshelfHtml).toContain('dark:text-green-300');
 			expect(bookshelfHtml).not.toContain(
 				'@media (prefers-color-scheme: dark)',

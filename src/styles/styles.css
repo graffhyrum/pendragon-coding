@@ -26,6 +26,15 @@
 
     /* Content card grid: min track width (CardList grid + flex short-form cards) */
     --content-card-min: 360px;
+
+    /* Component boundaries clear 3:1 against their surfaces; soft lines are dividers */
+    --color-line: #16a34a;
+    --color-line-soft: #86efac;
+}
+
+.dark {
+    --color-line: #10b981;
+    --color-line-soft: #047857;
 }
 
 
@@ -56,7 +65,7 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
+        border-color: var(--color-line-soft);
     }
 }
 
@@ -128,7 +137,7 @@ h1, h2 {
 }
 
 h2 {
-    @apply text-2xl font-semibold tracking-tight border-b border-green-200 dark:border-green-800 pb-2 mt-8;
+    @apply text-2xl font-semibold tracking-tight border-b border-line-soft pb-2 mt-8;
 }
 
 h1 {
@@ -187,8 +196,8 @@ p {
 }
 
 .skill-category-card {
-    @apply rounded-xl border border-green-200 dark:border-green-800 bg-white dark:bg-green-900 text-green-900 dark:text-green-100 p-4
-    transition-[border-color,box-shadow] duration-300 hover:border-green-500/40 hover:shadow-md;
+    @apply rounded-xl border border-line bg-white dark:bg-green-900 text-green-900 dark:text-green-100 p-4
+    transition-[border-color,box-shadow] duration-300 hover:border-line hover:shadow-md;
 }
 
 .skill-category-heading {
@@ -389,14 +398,14 @@ p {
 .card-chrome {
     @apply w-full p-6 rounded-2xl
         bg-white dark:bg-green-900
-        border border-green-200 dark:border-green-800
+        border border-line
         shadow-sm
         transition-[border-color,box-shadow,transform] duration-300 ease-out;
 }
 
 .card-chrome:hover,
 .card-chrome:focus-within {
-    @apply border-green-500/40 dark:border-green-400/40 shadow-lg shadow-green-500/10 dark:shadow-green-400/5 -translate-y-0.5;
+    @apply border-line shadow-lg shadow-green-500/10 dark:shadow-green-400/5 -translate-y-0.5;
 }
 
 .card-title {
@@ -412,8 +421,8 @@ p {
 }
 
 .card-pill {
-    @apply bg-green-50 text-green-800 border-green-200
-        dark:bg-green-950 dark:text-green-300 dark:border-green-800;
+    @apply bg-green-50 text-green-800 border-line
+        dark:bg-green-950 dark:text-green-300;
 }
 
 .card-pill:hover {
@@ -435,7 +444,7 @@ p {
 /* Blog listing sort controls — state via aria-pressed (blog-sort.ts) */
 .blog-sort-btn {
     @apply text-sm rounded-md px-3 py-1 border transition-colors duration-150
-        border-green-300 dark:border-green-700 bg-white dark:bg-green-900 text-green-800 dark:text-green-300
+        border-line bg-white dark:bg-green-900 text-green-800 dark:text-green-300
         hover:bg-green-50 dark:hover:bg-green-800
         focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2
         dark:focus-visible:outline-green-400;
@@ -518,7 +527,7 @@ p {
 .share-bar__cluster {
     @apply fixed z-30 pointer-events-auto flex items-center gap-3 px-4 py-3
     bottom-0 inset-x-0 flex-row justify-center
-    bg-white/95 dark:bg-green-900/95 border-t border-green-200 dark:border-green-800
+    bg-white/95 dark:bg-green-900/95 border-t border-line-soft
     pb-[max(0.75rem,env(safe-area-inset-bottom))]
     lg:bottom-auto lg:inset-x-auto lg:right-4 lg:top-1/2 lg:-translate-y-1/2
     lg:flex-col lg:gap-2 lg:px-0 lg:py-0 lg:bg-transparent lg:border-0;

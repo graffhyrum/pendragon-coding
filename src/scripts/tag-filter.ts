@@ -14,11 +14,10 @@ const INITIALIZED_ATTR = 'data-tag-filter-initialized';
 const BADGE_INACTIVE_CLASSES = [
 	'bg-green-100',
 	'text-green-800',
-	'border-green-300',
+	'border-line',
 	'hover:bg-green-200',
 	'dark:bg-green-800',
 	'dark:text-green-300',
-	'dark:border-green-700',
 	'dark:hover:bg-green-800',
 ];
 
