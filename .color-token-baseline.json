@@ -1,0 +1,21 @@
+{
+	"rawGreen": {
+		"src/components/Breadcrumb.astro": 8,
+		"src/components/Footer.astro": 8,
+		"src/components/Header.astro": 4,
+		"src/components/blog/BlogListingContent.astro": 2,
+		"src/components/navigation/Navigation.astro": 6,
+		"src/components/navigation/Sidebar.astro": 10,
+		"src/layouts/BaseLayout.astro": 2,
+		"src/layouts/BlogLayout.astro": 4,
+		"src/layouts/BlogPostLayout.astro": 4,
+		"src/layouts/ContentWithSidebarLayout.astro": 2,
+		"src/pages/404.astro": 6,
+		"src/scripts/navigation.ts": 2,
+		"src/scripts/tag-filter.ts": 4,
+		"src/styles/styles.css": 63
+	},
+	"otherPalette": {
+		"src/components/ThemeToggle.astro": 1
+	}
+}

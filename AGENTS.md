@@ -42,6 +42,19 @@
   installation directory (~/.bun/bin) to your PATH.
 - Generate a changeset entry for each unit of work completed.
 
+## Color rules and what enforces them
+
+Past corrections repeated these mistakes. Each rule below has a gate that fails when it breaks.
+
+| Rule                                                                                                                                         | Enforcer                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keep green as the brand color. Use `text-ink`, `text-accent`, `text-muted`, `border-line`, and `border-line-soft` for themed text and lines. | `bun run check:color` runs inside `bun vet`. It ratchets raw green text or border utilities and non-green palette utilities per file.                                     |
+| A theme change must keep text and borders valid during the switch, not only at rest.                                                         | `src/e2e/theme-contrast.spec.ts` runs inside `bun vet`. It samples contrast eight times during a toggle and checks border color and 3:1 non-text contrast in both themes. |
+| Do not treat an audit with `disableTransitions()` as proof that theme toggling is safe.                                                      | `src/e2e/theme-contrast.spec.ts` exists specifically for the transition window. Keep it when editing contrast tests.                                                      |
+| Define a button style once. Do not duplicate long class strings across pages.                                                                | `bun run check:color` flags the outline button class string outside `src/styles/styles.css`. Use `.btn-outline`.                                                          |
+
+The color check keeps a baseline in `.color-token-baseline.json`. Lower counts are fine. Raise them only with a deliberate decision and an updated baseline.
+
 ## Voice & Tone
 
 Follow the rules in `docs/voice-dna.md` for all site content. Reference the writing samples (first three blog entries) for voice calibration. The Voice DNA is not optional: it defines how this site sounds, and violating it is a hard fail.
