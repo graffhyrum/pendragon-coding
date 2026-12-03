@@ -17,8 +17,8 @@ const ACTIVE_CLASSES = [
 	'font-semibold',
 	'bg-green-50',
 	'dark:bg-green-950/50',
-	'text-green-700',
-	'dark:text-green-400',
+	'text-green-800',
+	'dark:text-green-300',
 ];
 const TOAST_DURATION_MS = 5000;
 const MAIN_CONTENT_SELECTOR = '#main-content';

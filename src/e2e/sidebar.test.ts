@@ -37,7 +37,7 @@ describe('sidebar e2e', () => {
 		it('sidebar uses Tailwind dark: classes, not @media prefers-color-scheme', () => {
 			expect(bookshelfHtml).toContain('dark:bg-green-900');
 			expect(bookshelfHtml).toContain('dark:border-green-800');
-			expect(bookshelfHtml).toContain('dark:text-green-400');
+			expect(bookshelfHtml).toContain('dark:text-green-300');
 			expect(bookshelfHtml).not.toContain(
 				'@media (prefers-color-scheme: dark)',
 			);
@@ -49,7 +49,7 @@ describe('sidebar e2e', () => {
 		});
 
 		it('content links have dark mode classes', () => {
-			expect(bookshelfHtml).toContain('dark:text-green-400');
+			expect(bookshelfHtml).toContain('dark:text-green-300');
 			expect(bookshelfHtml).toContain('dark:hover:bg-green-800');
 		});
 	});

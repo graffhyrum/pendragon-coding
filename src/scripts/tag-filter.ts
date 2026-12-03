@@ -13,18 +13,18 @@ const INITIALIZED_ATTR = 'data-tag-filter-initialized';
 /** Inactive badge Tailwind classes (applied as a joined string via classList) */
 const BADGE_INACTIVE_CLASSES = [
 	'bg-green-100',
-	'text-green-700',
+	'text-green-800',
 	'border-green-300',
 	'hover:bg-green-200',
 	'dark:bg-green-800',
 	'dark:text-green-300',
 	'dark:border-green-700',
-	'dark:hover:bg-green-700',
+	'dark:hover:bg-green-800',
 ];
 
 /** Active badge Tailwind classes */
 const BADGE_ACTIVE_CLASSES = [
-	'bg-green-700',
+	'bg-green-800',
 	'text-white',
 	'border-green-600',
 	'dark:bg-green-600',

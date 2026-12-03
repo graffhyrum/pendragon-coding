@@ -98,7 +98,7 @@ pre.mermaid .edgeLabel {
 
 @layer base {
     a {
-        @apply text-green-700 dark:text-green-400 w-fit underline visited:text-green-800 visited:dark:text-green-300 hover:text-green-900 hover:dark:text-green-200 focus-visible:text-green-900 focus-visible:dark:text-green-200;
+        @apply text-green-800 dark:text-green-300 w-fit underline visited:text-green-800 visited:dark:text-green-300 hover:text-green-900 hover:dark:text-green-200 focus-visible:text-green-900 focus-visible:dark:text-green-200;
         transition: color 0.2s ease;
     }
 
@@ -192,18 +192,18 @@ p {
 }
 
 .skill-category-heading {
-    @apply text-sm font-semibold text-green-700 dark:text-green-400 m-0 pb-2;
+    @apply text-sm font-semibold text-green-800 dark:text-green-300 m-0 pb-2;
 }
 
 .skill-category-card a {
-    @apply text-green-700 dark:text-green-300 no-underline visited:text-green-700 dark:visited:text-green-300 hover:text-green-700 dark:hover:text-green-400 focus-visible:text-green-700 dark:focus-visible:text-green-400;
+    @apply text-green-800 dark:text-green-300 no-underline visited:text-green-800 dark:visited:text-green-300 hover:text-green-800 dark:hover:text-green-300 focus-visible:text-green-800 dark:focus-visible:text-green-800;
 }
 
 /* Prose links inside .content areas (BlogPostLayout, BlogLayout).
    Light mode: text-blue-700 on bg-green-200 body achieves >= 4.5:1.
    Dark mode: text-blue-300 on bg-green-950 body achieves >= 7.5:1. */
 .content a {
-    @apply text-green-700 dark:text-green-400 visited:text-green-800 visited:dark:text-green-300 hover:text-green-900 hover:dark:text-green-200 focus-visible:text-green-900 focus-visible:dark:text-green-200;
+    @apply text-green-800 dark:text-green-300 visited:text-green-800 visited:dark:text-green-300 hover:text-green-900 hover:dark:text-green-200 focus-visible:text-green-900 focus-visible:dark:text-green-200;
 }
 
 .skill-category-list {
@@ -404,15 +404,15 @@ p {
 }
 
 .card-meta {
-    @apply text-green-800 dark:text-green-400;
+    @apply text-green-800 dark:text-green-300;
 }
 
 .card-body {
-    @apply text-green-700 dark:text-green-300;
+    @apply text-green-800 dark:text-green-300;
 }
 
 .card-pill {
-    @apply bg-green-50 text-green-700 border-green-200
+    @apply bg-green-50 text-green-800 border-green-200
         dark:bg-green-950 dark:text-green-300 dark:border-green-800;
 }
 
@@ -435,16 +435,16 @@ p {
 /* Blog listing sort controls — state via aria-pressed (blog-sort.ts) */
 .blog-sort-btn {
     @apply text-sm rounded-md px-3 py-1 border transition-colors duration-150
-        border-green-300 dark:border-green-700 bg-white dark:bg-green-900 text-green-700 dark:text-green-300
+        border-green-300 dark:border-green-700 bg-white dark:bg-green-900 text-green-800 dark:text-green-300
         hover:bg-green-50 dark:hover:bg-green-800
         focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2
         dark:focus-visible:outline-green-400;
 }
 
 .blog-sort-btn[aria-pressed='true'] {
-    @apply border-green-600 bg-green-700 text-white
+    @apply border-green-600 bg-green-800 text-white
         hover:bg-green-800
-        dark:border-green-600 dark:bg-green-700 dark:text-white dark:hover:bg-green-600;
+        dark:border-green-600 dark:bg-green-800 dark:text-white dark:hover:bg-green-600;
 }
 
 .card-chrome--inset {
@@ -462,7 +462,7 @@ p {
 }
 
 .testimonial-quote-icon {
-    @apply absolute top-0 right-0 w-12 h-12 text-green-700/20 dark:text-green-400/20 pointer-events-none;
+    @apply absolute top-0 right-0 w-12 h-12 text-green-800/20 dark:text-green-300/20 pointer-events-none;
 }
 
 .testimonial-linkedin-link {
@@ -525,7 +525,7 @@ p {
 }
 
 .share-bar__label {
-    @apply text-sm font-medium text-green-700 dark:text-green-300 shrink-0 lg:text-center;
+    @apply text-sm font-medium text-green-800 dark:text-green-300 shrink-0 lg:text-center;
 }
 
 .share-bar__actions {
@@ -534,7 +534,7 @@ p {
 
 .share-bar__btn {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-lg
-    bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300
+    bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-300
     transition-colors duration-200
     hover:bg-green-100 hover:text-green-900 dark:hover:bg-green-900 dark:hover:text-green-200
     focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2;
@@ -543,7 +543,7 @@ p {
 }
 
 .share-bar__btn:visited {
-    @apply text-green-700 dark:text-green-300;
+    @apply text-green-800 dark:text-green-300;
 }
 
 .share-bar__icon {
@@ -552,6 +552,14 @@ p {
 
 .blog-post-content {
     @apply pb-20 lg:pb-0;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+    animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
