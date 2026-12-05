@@ -5,8 +5,8 @@ import { isRouteActive } from '../../utils/routing';
 
 const currentPath = Astro.url.pathname;
 ---
-<nav>
-	<ul class="flex flex-wrap items-start justify-center sm:justify-start p-0 *:px-3 text-lg gap-2" role="list">
+<nav aria-label="Primary">
+	<ul class="flex flex-wrap items-center justify-center sm:justify-start p-0 text-sm font-medium gap-1 sm:gap-2" role="list">
 		{NAVIGATION_CONFIG.links.map(({ href, api, label }) => {
 			const isActive = isRouteActive(href, currentPath);
 			const useHtmx = href !== '/myWork/';
@@ -20,9 +20,8 @@ const currentPath = Astro.url.pathname;
 						hx-push-url={useHtmx ? href : undefined}
 						hx-request={useHtmx ? '{"timeout": 10000}' : undefined}
 						aria-current={isActive ? 'page' : undefined}
-						class={`relative inline-block py-3 sm:py-1 min-h-[48px] flex items-center ${isActive ? 'font-semibold text-green-900 dark:text-green-300' : ''}`}>
+						class={`relative inline-block px-3 py-2 rounded-md transition-colors duration-200 ${isActive ? 'bg-green-50 dark:bg-green-950/50 text-green-800 dark:text-green-300 font-semibold' : 'text-green-800 dark:text-green-300 hover:text-green-900 dark:hover:text-green-100 hover:bg-green-100 dark:hover:bg-green-800'}`}>
 						{label}
-						<span class={`absolute bottom-0 left-0 h-[3px] bg-green-600 dark:bg-green-400 transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full group-focus-within:w-full'}`}></span>
 					</a>
 				</li>
 			);

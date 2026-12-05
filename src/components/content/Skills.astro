@@ -3,7 +3,12 @@ import skills from '../../content/skills';
 import type { SkillCategory } from '../../types/Skill';
 import Skill from '../ui/Skill.astro';
 
-const categoryOrder: SkillCategory[] = ['QA & Testing', 'Engineering', 'Leadership'];
+const categoryOrder: SkillCategory[] = [
+	'QA & Testing',
+	'Engineering',
+	'AI & Agents',
+	'Leadership',
+];
 const grouped = new Map<SkillCategory, typeof skills>();
 for (const cat of categoryOrder) {
 	grouped.set(cat, skills.filter((s) => s.category === cat));

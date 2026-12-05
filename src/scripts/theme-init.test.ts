@@ -64,6 +64,21 @@ describe('applyTheme', () => {
 		applyTheme(root, 'light');
 		expect(root.classList.contains(DARK_CLASS)).toBe(false);
 	});
+
+	it('updates theme-color meta to match the applied theme', () => {
+		const meta = document.createElement('meta');
+		meta.setAttribute('name', 'theme-color');
+		document.head.append(meta);
+		const root = document.createElement('html');
+
+		applyTheme(root, 'dark');
+		expect(meta.getAttribute('content')).toBe('#022c22');
+
+		applyTheme(root, 'light');
+		expect(meta.getAttribute('content')).toBe('#f0fdf4');
+
+		meta.remove();
+	});
 });
 
 describe('persistTheme', () => {

@@ -6,8 +6,8 @@
 		"dev": "bun scripts/run-portless.ts",
 		"dev:app": "bunx astro dev",
 		"start": "bun scripts/run-portless.ts",
-		"typecheck": "tsc --noEmit",
-		"prebuild": "bun typecheck && bunx astro check",
+		"typecheck": "tsrs --noEmit --runExternalCode",
+		"prebuild": "bun typecheck",
 		"build": "bunx astro build",
 		"preview": "bunx astro preview",
 		"astro": "bunx astro",
@@ -17,13 +17,14 @@
 		"lint": "bunx oxlint --ignore-path .gitignore --fix .",
 		"fix": "bunx oxlint --ignore-path .gitignore --fix . && bunx oxfmt .",
 		"check": "bunx oxlint --ignore-path .gitignore . && bunx oxfmt --check .",
+		"check:color": "bun scripts/check-color-tokens.ts",
 		"test": "bun test",
 		"test:watch": "bun test --watch",
 		"test:coverage": "bun test --coverage",
 		"test:contrast": "bunx playwright test",
 		"test:e2e": "bunx playwright test",
 		"security": "bun audit",
-		"fastvet": "bun typecheck && bun check && bun test && bun audit",
+		"fastvet": "bun typecheck && bun check && bun check:color && bun test && bun audit",
 		"vet": "bun fastvet && bun test:e2e",
 		"postinstall": "bun scripts/postinstall.ts"
 	},
@@ -32,6 +33,7 @@
 		"@tailwindcss/vite": "^4.3.5"
 	},
 	"devDependencies": {
+		"@astrojs/ts-content-mapper": "^0.2.0",
 		"@axe-core/playwright": "^4.14.1",
 		"@changesets/cli": "^3.1.0",
 		"@happy-dom/global-registrator": "^21.0.4",
@@ -41,18 +43,19 @@
 		"astro": "^7.4.14",
 		"caniuse-lite": "^1.0.30001829",
 		"happy-dom": "^21.0.4",
-		"oxfmt": "0.73.0",
-		"oxlint": "1.88.0",
-		"portless": "^0.15.13",
+		"oxfmt": "0.81.0",
+		"oxlint": "1.96.0",
+		"portless": "^0.18.1",
 		"tailwindcss": "^4.3.5",
-		"typescript": "^6.0.3"
+		"tsrs": "7.1.0-beta.tsrs6",
+		"typescript": "^7.0.2"
 	},
 	"overrides": {
 		"ajv": ">=8.20.0",
 		"defu": ">=6.1.5",
 		"devalue": ">=5.8.1",
 		"esbuild": ">=0.28.1",
-		"fast-uri": ">=3.1.9 <4",
+		"fast-uri": ">=3.1.5 <4",
 		"js-yaml": ">=4.3.1 <5",
 		"mdast-util-to-hast": ">=13.2.1",
 		"nanoid": ">=3.3.16 <4",
@@ -62,11 +65,10 @@
 		"sharp": ">=0.35.0",
 		"svgo": ">=4.0.2",
 		"vite": ">=8.0.13",
-		"ws": ">=8.23.0",
+		"ws": ">=8.21.0",
 		"yaml": ">=2.8.3"
 	},
 	"engines": {
-		"bun": ">=1.4.3",
 		"node": ">=24"
 	},
 	"portless": {

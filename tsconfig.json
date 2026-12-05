@@ -11,5 +11,11 @@
 			}
 		]
 	},
-	"exclude": ["dist", "playwright-report", "test-results"]
+	"exclude": ["dist", "playwright-report", "test-results"],
+	"contentMappers": [
+		{
+			"package": "@astrojs/ts-content-mapper",
+			"extensions": [".astro"]
+		}
+	]
 }

@@ -16,7 +16,7 @@ const { pageTitle = 'Blog', description, items } = Astro.props;
 <div class="text-xl">
 	<p>{description}</p>
 </div>
-<div id="blog-sort-controls" class="flex gap-2 mt-4 mb-2" aria-label="Sort posts by">
+<div id="blog-sort-controls" class="flex gap-2 mt-4 mb-2" role="group" aria-label="Sort posts by">
 	<button type="button" data-sort="date" aria-pressed="true" class="blog-sort-btn">
 		Newest first
 	</button>
@@ -31,5 +31,5 @@ const { pageTitle = 'Blog', description, items } = Astro.props;
 </CardList>
 <p id="blog-empty-state" class="card-meta text-center mt-8" hidden>
 	No posts match the selected tag(s).
-	<a href="/blog/" class="underline text-green-700 dark:text-green-400 ml-1">Clear filter</a>
+	<a href="/blog/" class="underline text-green-800 dark:text-green-300 ml-1">Clear filter</a>
 </p>

@@ -1,4 +1,8 @@
-export type SkillCategory = 'QA & Testing' | 'Leadership' | 'Engineering';
+export type SkillCategory =
+	| 'QA & Testing'
+	| 'Leadership'
+	| 'Engineering'
+	| 'AI & Agents';
 
 export interface SkillData {
 	imagePath: string;

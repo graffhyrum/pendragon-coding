@@ -4,8 +4,8 @@
 
 @theme {
     /* Typography */
-    --font-display: Roboto, sans-serif;
-    --font-body: Roboto, sans-serif;
+    --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
     /* Shadows — named presets derived from actual component usage */
     --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
@@ -26,6 +26,15 @@
 
     /* Content card grid: min track width (CardList grid + flex short-form cards) */
     --content-card-min: 360px;
+
+    /* Component boundaries clear 3:1 against their surfaces; soft lines are dividers */
+    --color-line: #16a34a;
+    --color-line-soft: #86efac;
+}
+
+.dark {
+    --color-line: #10b981;
+    --color-line-soft: #047857;
 }
 
 
@@ -38,12 +47,25 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+    }
+
+    a,
+    button {
+        touch-action: manipulation;
+    }
+
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
+        border-color: var(--color-line-soft);
     }
 }
 
@@ -61,7 +83,7 @@ pre[data-language] code .line span[style*="color:#6a737d"] {
 /* Ensure mermaid process overview can use full available width and intended background */
 pre.mermaid {
     @apply w-full max-w-full;
-    background: rgba(20, 83, 45, 0.4); /* approx Tailwind bg-green-900/40 */
+    background: rgba(15, 23, 42, 0.4); /* approx Tailwind bg-green-900/40 */
 }
 
 /* Make the rendered Mermaid SVG responsive and improve clarity */
@@ -85,8 +107,8 @@ pre.mermaid .edgeLabel {
 
 @layer base {
     a {
-        @apply text-blue-700 dark:text-blue-300 w-fit underline visited:text-purple-700 visited:dark:text-purple-300 hover:text-blue-900 hover:dark:text-blue-100 focus-visible:text-blue-900 focus-visible:dark:text-blue-100;
-        transition: all 0.3s ease;
+        @apply text-green-800 dark:text-green-300 w-fit underline visited:text-green-800 visited:dark:text-green-300 hover:text-green-900 hover:dark:text-green-200 focus-visible:text-green-900 focus-visible:dark:text-green-200;
+        transition: color 0.2s ease;
     }
 
     a:hover {
@@ -105,13 +127,21 @@ section {
     @apply flex flex-col
 }
 
-h2 {
-    @apply text-2xl;
+h1, h2 {
+    @apply px-0 py-1 my-2 w-full text-balance text-green-900 dark:text-green-100;
+    transition: color 0.3s ease;
 }
 
-h1, h2 {
-    @apply px-2 py-1 my-1 w-full rounded-md shadow-md bg-green-800 ring-1 ring-slate-300/10 sticky top-0 z-20 text-green-50;
-    transition: box-shadow 0.3s ease;
+[id] {
+    scroll-margin-top: 1rem;
+}
+
+h2 {
+    @apply text-2xl font-semibold tracking-tight border-b border-line-soft pb-2 mt-8;
+}
+
+h1 {
+    @apply text-4xl sm:text-5xl font-bold tracking-tight;
 }
 
 /* 404 hero headings are decorative — exempt from the sticky section-anchor treatment.
@@ -131,7 +161,7 @@ h1, h2 {
 }
 
 .page-404-hero h2 {
-    color: var(--color-gray-900);
+    color: var(--color-green-900);
 }
 
 .dark .page-404-hero h1 {
@@ -139,14 +169,14 @@ h1, h2 {
 }
 
 .dark .page-404-hero h2 {
-    color: var(--color-gray-100);
+    color: var(--color-green-100);
 }
 
 .content h3,
 .content h4,
 .content h5,
 .content h6 {
-    @apply px-1 py-0.5 my-1 font-semibold text-green-800 dark:text-green-200;
+    @apply px-0 py-0.5 my-1 font-semibold text-green-900 dark:text-green-100;
     transition: color 0.3s ease;
 }
 
@@ -166,23 +196,23 @@ p {
 }
 
 .skill-category-card {
-    @apply rounded-lg border border-green-800/50 bg-green-950 text-green-100 p-3
-    transition-all duration-300 hover:border-green-600/50 hover:shadow-lg;
+    @apply rounded-xl border border-line bg-white dark:bg-green-900 text-green-900 dark:text-green-100 p-4
+    transition-[border-color,box-shadow] duration-300 hover:border-line hover:shadow-md;
 }
 
 .skill-category-heading {
-    @apply text-sm font-semibold text-green-300 m-0 pb-2;
+    @apply text-sm font-semibold text-green-800 dark:text-green-300 m-0 pb-2;
 }
 
 .skill-category-card a {
-    @apply text-green-200 no-underline visited:text-green-300 hover:text-green-100 focus-visible:text-green-100;
+    @apply text-green-800 dark:text-green-300 no-underline visited:text-green-800 dark:visited:text-green-300 hover:text-green-800 dark:hover:text-green-300 focus-visible:text-green-800 dark:focus-visible:text-green-800;
 }
 
 /* Prose links inside .content areas (BlogPostLayout, BlogLayout).
    Light mode: text-blue-700 on bg-green-200 body achieves >= 4.5:1.
    Dark mode: text-blue-300 on bg-green-950 body achieves >= 7.5:1. */
 .content a {
-    @apply text-blue-700 dark:text-blue-300 visited:text-purple-700 visited:dark:text-purple-300 hover:text-blue-900 hover:dark:text-blue-200 focus-visible:text-blue-900 focus-visible:dark:text-blue-200;
+    @apply text-green-800 dark:text-green-300 visited:text-green-800 visited:dark:text-green-300 hover:text-green-900 hover:dark:text-green-200 focus-visible:text-green-900 focus-visible:dark:text-green-200;
 }
 
 .skill-category-list {
@@ -191,9 +221,9 @@ p {
 
 .skill-item {
     @apply flex items-center justify-between gap-2 py-1 px-2
-    rounded-md transition-all duration-200
-    hover:bg-green-900/20
-    focus-within:bg-green-900/20;
+    rounded-md transition-colors duration-200
+    hover:bg-green-50 dark:hover:bg-green-950/40
+    focus-within:bg-green-50 dark:focus-within:bg-green-950/40;
 }
 
 /* Shared sidebar + content layout */
@@ -245,7 +275,7 @@ p {
     left: 0;
     height: 3px;
     width: 0;
-    background: linear-gradient(90deg, rgb(22 163 74), rgb(74 222 128));
+    background: linear-gradient(90deg, rgb(5 150 105), rgb(52 211 153));
     z-index: 30;
     animation: nav-progress 1.5s var(--ease-in-out) infinite;
 }
@@ -366,16 +396,16 @@ p {
 
 /* Shared <li> chrome for Card.astro (content pages + blog) */
 .card-chrome {
-    @apply outline-solid outline-2 outline-green-400 w-full p-5 rounded-xl
-        bg-green-50 bg-gradient-to-br from-green-50 to-green-100/80
-        dark:outline-green-700 dark:bg-green-950 dark:bg-gradient-to-br dark:from-green-950/80 dark:to-green-900/40
-        transition-colors duration-300 transition-transform;
+    @apply w-full p-6 rounded-2xl
+        bg-white dark:bg-green-900
+        border border-line
+        shadow-sm
+        transition-[border-color,box-shadow,transform] duration-300 ease-out;
 }
 
 .card-chrome:hover,
 .card-chrome:focus-within {
-    @apply outline-green-600 shadow-lg shadow-green-800/20 -translate-y-1 scale-[1.02]
-        dark:outline-green-500 dark:shadow-green-900/50;
+    @apply border-line shadow-lg shadow-green-500/10 dark:shadow-green-400/5 -translate-y-0.5;
 }
 
 .card-title {
@@ -387,20 +417,20 @@ p {
 }
 
 .card-body {
-    @apply text-green-800 dark:text-green-200;
+    @apply text-green-800 dark:text-green-300;
 }
 
 .card-pill {
-    @apply bg-green-200/80 text-green-900 border-green-500
-        dark:bg-green-800 dark:text-green-200 dark:border-green-600;
+    @apply bg-green-50 text-green-800 border-line
+        dark:bg-green-950 dark:text-green-300;
 }
 
 .card-pill:hover {
-    @apply bg-green-300/90 dark:bg-green-700;
+    @apply bg-green-100 dark:bg-green-900;
 }
 
 .card-link {
-    @apply transition-all duration-200 hover:shadow-none
+    @apply transition-[color,box-shadow] duration-200 hover:shadow-none
         focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2
         dark:focus-visible:outline-green-400;
     text-decoration: none !important;
@@ -412,17 +442,25 @@ p {
 }
 
 /* Blog listing sort controls — state via aria-pressed (blog-sort.ts) */
+.btn-outline {
+    @apply border border-line text-green-800 dark:text-green-300
+        hover:border-green-600 hover:text-green-800
+        dark:hover:border-green-500 dark:hover:text-green-300
+        px-5 py-2.5 rounded-lg font-semibold transition-colors duration-200 no-underline;
+}
+
 .blog-sort-btn {
-    @apply text-sm rounded px-3 py-1 border transition-colors duration-150
-        border-green-600 bg-green-100 text-green-900
-        hover:bg-green-200
-        dark:border-green-600 dark:bg-green-900 dark:text-green-300 dark:hover:bg-green-800;
+    @apply text-sm rounded-md px-3 py-1 border transition-colors duration-150
+        border-line bg-white dark:bg-green-900 text-green-800 dark:text-green-300
+        hover:bg-green-50 dark:hover:bg-green-800
+        focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2
+        dark:focus-visible:outline-green-400;
 }
 
 .blog-sort-btn[aria-pressed='true'] {
-    @apply border-green-700 bg-green-700 text-green-50
+    @apply border-green-600 bg-green-800 text-white
         hover:bg-green-800
-        dark:border-green-600 dark:bg-green-800 dark:text-green-50 dark:hover:bg-green-700;
+        dark:border-green-600 dark:bg-green-800 dark:text-white dark:hover:bg-green-600;
 }
 
 .card-chrome--inset {
@@ -440,7 +478,7 @@ p {
 }
 
 .testimonial-quote-icon {
-    @apply absolute top-0 right-0 w-12 h-12 text-green-800/30 pointer-events-none;
+    @apply absolute top-0 right-0 w-12 h-12 text-green-800/20 dark:text-green-300/20 pointer-events-none;
 }
 
 .testimonial-linkedin-link {
@@ -448,7 +486,7 @@ p {
 }
 
 .testimonial-quote-text {
-    @apply border-l-3 border-green-500/60 pl-4 mt-2 dark:border-green-600/50;
+    @apply mt-2 rounded-lg bg-green-50/70 dark:bg-green-950/40 px-4 py-3;
 }
 
 /* --- Bookshelf card styles --- */
@@ -464,7 +502,13 @@ p {
 /* GitHub Gist embed contrast overrides for WCAG AA */
 .gist .markdown-body,
 .gist .markdown-body p,
-.gist .markdown-body li {
+.gist .markdown-body li,
+.gist .markdown-body h1,
+.gist .markdown-body h2,
+.gist .markdown-body h3,
+.gist .markdown-body h4,
+.gist .markdown-body h5,
+.gist .markdown-body h6 {
     color: #1f2328 !important;
 }
 
@@ -490,14 +534,14 @@ p {
 .share-bar__cluster {
     @apply fixed z-30 pointer-events-auto flex items-center gap-3 px-4 py-3
     bottom-0 inset-x-0 flex-row justify-center
-    bg-green-100/95 dark:bg-green-900/95 border-t border-green-300/80 dark:border-green-700/80
+    bg-white/95 dark:bg-green-900/95 border-t border-line-soft
     pb-[max(0.75rem,env(safe-area-inset-bottom))]
     lg:bottom-auto lg:inset-x-auto lg:right-4 lg:top-1/2 lg:-translate-y-1/2
     lg:flex-col lg:gap-2 lg:px-0 lg:py-0 lg:bg-transparent lg:border-0;
 }
 
 .share-bar__label {
-    @apply text-sm font-medium text-green-800 dark:text-green-200 shrink-0 lg:text-center;
+    @apply text-sm font-medium text-green-800 dark:text-green-300 shrink-0 lg:text-center;
 }
 
 .share-bar__actions {
@@ -506,16 +550,16 @@ p {
 
 .share-bar__btn {
     @apply inline-flex items-center justify-center w-10 h-10 rounded-lg
-    bg-green-800/30 text-green-900 dark:bg-green-800/50 dark:text-green-100
-    transition-all duration-200
-    hover:bg-green-700/50 hover:text-green-950 dark:hover:bg-green-700/70 dark:hover:text-green-50
+    bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-300
+    transition-colors duration-200
+    hover:bg-green-100 hover:text-green-900 dark:hover:bg-green-900 dark:hover:text-green-200
     focus-visible:outline-2 focus-visible:outline-green-600 focus-visible:outline-offset-2;
     text-decoration: none !important;
     text-shadow: none !important;
 }
 
 .share-bar__btn:visited {
-    @apply text-green-900 dark:text-green-100;
+    @apply text-green-800 dark:text-green-300;
 }
 
 .share-bar__icon {
@@ -524,4 +568,28 @@ p {
 
 .blog-post-content {
     @apply pb-20 lg:pb-0;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    ::view-transition-old(main-content),
+    ::view-transition-new(main-content) {
+        animation: none !important;
+    }
 }
