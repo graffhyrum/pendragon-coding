@@ -155,7 +155,8 @@ import headshot from '@assets/headshot.webp';
 | ----------------------- | --------------------------------------- |
 | `bun run format`        | Format code with oxfmt                  |
 | `bun run lint`          | Lint and auto-fix with oxlint           |
-| `bun run check`         | Comprehensive OXC check (lint + format) |
+| `bun run fix`           | Write oxlint fixes and oxfmt formatting |
+| `bun run check`         | oxlint without `--fix`, `oxfmt --check` |
 | `bun run test`          | Run tests with Bun's test runner        |
 | `bun run test:watch`    | Tests in watch mode                     |
 | `bun run test:coverage` | Tests with coverage reporting           |
@@ -166,7 +167,7 @@ import headshot from '@assets/headshot.webp';
 bun vet
 ```
 
-Runs the full quality pipeline in sequence: `tsgo --noEmit` (type checking) then `oxlint --ignore-path .gitignore --fix . && oxfmt .` (lint + format) then `bun test`. Use this as the default verification command before committing.
+Runs the full quality pipeline in sequence: `tsc --noEmit`, then oxlint without `--fix` and `oxfmt --check`, then `bun test`, `bun audit`, and Playwright. The gate does not rewrite files. Use `bun run fix` to write lint and format fixes.
 
 ## Changeset Workflow
 
