@@ -1,5 +1,28 @@
 # pendragon-coding
 
+## 2.10.0
+
+### Minor Changes
+
+- bd7e4d1: Add an AI & Agents skills category with four portfolio proof links and matching monochrome icons.
+- 6061322: Modernize site visual design: keep green as the primary color with refined green palette, Inter typography, cleaner cards, navigation, and footer.
+- 815b091: Add OpenCode stop hook that runs `bun vet` when a session becomes idle and prompts the agent to fix any failures.
+
+### Patch Changes
+
+- 056b5c4: Add a color token gate to `bun vet` and document the color rules it enforces. The gate ratchets raw green and non-green palette utilities, catches duplicated outline button classes, and points agents to the semantic tokens.
+- 2e89885: Extract the repeated outline button class string into a single `.btn-outline` class used by the home and 404 pages.
+- f1e0e08: Normalize formatting in documentation and skill reference code blocks via oxfmt.
+- d83ef54: Fix audit P1 accessibility findings. Align blog link labels with visible text, correct heading order on content and post pages, name the primary navigation landmark, and force readable gist heading colors in dark mode.
+- 1f1da53: Apply Web Interface Guidelines findings. Replace transition-all with explicit properties, honor prefers-reduced-motion, sync color-scheme and theme-color with the theme, add keyboard focus rings to blog controls, and add scroll margin, heading balance, and touch manipulation.
+- 5ecdcf1: Remove visual slop and polish copy. Replace the testimonial left-border strip with a soft quote panel, label the blog sort group, and use ellipsis characters in blog headings.
+- 0d99662: Make borders theme-aware with semantic line tokens. Component boundaries use green-600 in light and green-500 in dark, both above 3:1 against their surfaces. Dividers and the global border default now switch with the theme instead of staying light gray.
+- a30245c: Rework theme color contrast. Freeze transitions during a theme switch so text and background cannot interpolate into low-contrast pairs, and deepen green accents in both themes so resting text sits above 6:1.
+- ece925e: Upgrade development dependencies to latest versions (Astro, oxfmt, oxlint, happy-dom, caniuse-lite), keep TypeScript on v6 for Astro compatibility, and switch type checking to `tsrs` (covering `.astro` files via content mapper) so `bun vet` stays green.
+- 756f136: Upgrade development dependencies (Astro, TypeScript, oxfmt, oxlint, Vite, and related packages) to latest versions.
+- 9e992bb: Fix vet pipeline: pin TypeScript to v6 for Astro compatibility; keep Playwright web server alive; avoid noisy connection errors in integration tests.
+  ---
+
 ## 2.9.2
 
 ### Patch Changes
