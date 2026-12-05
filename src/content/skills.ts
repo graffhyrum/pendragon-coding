@@ -71,6 +71,34 @@ const skills: SkillData[] = [
 		skill_doc_link: '',
 		category: 'Leadership',
 	},
+	{
+		imagePath: 'mcp_generic.webp',
+		img_alt: 'Model Context Protocol icon',
+		title: 'Model Context Protocol (MCP)',
+		skill_doc_link: 'https://github.com/graffhyrum/crabigator-mcp',
+		category: 'AI & Agents',
+	},
+	{
+		imagePath: 'agent_orchestration.webp',
+		img_alt: 'Agent orchestration network icon',
+		title: 'Agent Orchestration',
+		skill_doc_link: '',
+		category: 'AI & Agents',
+	},
+	{
+		imagePath: 'agent_evals.webp',
+		img_alt: 'Agent evals quality gauge icon',
+		title: 'Agent Evals & Quality Gates',
+		skill_doc_link: 'https://github.com/Kilo-Org/kilocode/pull/16794',
+		category: 'AI & Agents',
+	},
+	{
+		imagePath: 'ai_coding_tools.webp',
+		img_alt: 'AI coding tools icon',
+		title: 'AI Coding Tools (Kilo Code, Claude Code)',
+		skill_doc_link: '',
+		category: 'AI & Agents',
+	},
 ];
 
 export default skills;
