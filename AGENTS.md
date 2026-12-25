@@ -7,12 +7,13 @@
 - **Build**: `bun run build` (includes type checking)
 - **Lint**: `bun run lint` (oxlint auto-fix)
 - **Format**: `bun run format` (oxfmt)
-- **Check**: `bun run check` (format + lint)
+- **Check**: `bun run check` (read-only `oxlint` + `oxfmt --check`)
+- **Fix**: `bun run fix` (`oxlint --fix` + `oxfmt`)
 - **Test all**: `bun run test`
 - **Test single**: `bun test tests/filename.test.ts`
 - **Test watch**: `bun run test:watch`
 - **Test coverage**: `bun run test:coverage`
-- **Check everything**: `bun vet` (format + lint + test)
+- **Check everything**: `bun vet` (typecheck + check + check:color + test + audit + e2e)
 
 ## Code Style
 
