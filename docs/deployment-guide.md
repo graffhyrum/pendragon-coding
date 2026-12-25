@@ -82,13 +82,12 @@ flowchart TD
 The `prebuild` script runs automatically before `bun run build`:
 
 ```
-tsc --noEmit && bunx astro check
+bun typecheck
 ```
 
-- `bun typecheck` (`tsc --noEmit`) -- TypeScript type checking without emitting files
-- `bunx astro check` -- Astro-specific template and configuration validation
+- `bun typecheck` (`tsrs --noEmit --runExternalCode`) -- TypeScript type checking without emitting files
 
-If either check fails, the build aborts and the deploy does not proceed.
+If this check fails, the build aborts and the deploy does not proceed.
 
 ### RCA: “Node.js v20.20.2 is not supported by Astro” in GitHub Actions
 

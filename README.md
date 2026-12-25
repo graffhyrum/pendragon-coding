@@ -10,8 +10,8 @@ A portfolio website for Joshua Pendragon (SDET), built with Astro. Features a bl
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) canary (`.bun-version`). JavaScript runtime and package manager. `engines.bun` is `>=1.4.3`.
-- [Node.js](https://nodejs.org/) 24+ (Astro's CLI and the portless dev proxy)
+- [Bun](https://bun.sh/) canary (`.bun-version`). JavaScript runtime and package manager.
+- [Node.js](https://nodejs.org/) 24+ (Astro's CLI and the portless dev proxy; `engines.node` is `>=24`).
 - OpenSSL (Windows: `winget install -e --id ShiningLight.OpenSSL.Dev`; the installer often does **not** add `C:\Program Files\OpenSSL-Win64\bin` to PATH — `bun run dev` prepends it automatically, or add it permanently and restart the terminal)
 
 ### Install and Run
@@ -34,11 +34,12 @@ bun run vet
 
 `bun run vet` is the single gate. It runs, in order:
 
-1. `bun typecheck` — `tsc --noEmit`
+1. `bun typecheck` — `tsrs --noEmit --runExternalCode`
 2. `bun check` — oxlint without `--fix`, then `oxfmt --check`
-3. `bun test` — unit tests
-4. `bun audit` — npm advisory registry (needs network)
-5. `bun test:e2e` — Playwright against a production preview
+3. `bun check:color` — `scripts/check-color-tokens.ts`
+4. `bun test` — unit tests
+5. `bun audit` — npm advisory registry (needs network)
+6. `bun test:e2e` — Playwright against a production preview
 
 The gate does not rewrite files. `bun run fix` applies oxlint fixes and oxfmt formatting locally.
 

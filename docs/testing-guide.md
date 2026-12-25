@@ -69,11 +69,12 @@ The project has two quality checkpoints:
 Runs the full quality suite:
 
 ```
-bun typecheck && bun check && bun test && bun audit && bun test:e2e
+bun typecheck && bun check && bun check:color && bun test && bun audit && bun test:e2e
 ```
 
-- `bun typecheck` -- TypeScript compiler check (`tsc --noEmit`)
+- `bun typecheck` -- TypeScript compiler check (`tsrs --noEmit --runExternalCode`)
 - `bun check` -- oxlint without `--fix`, then `oxfmt --check`
+- `bun check:color` -- color token ratchet (`scripts/check-color-tokens.ts`)
 - `bun test` -- unit tests (`bunfig.toml` root is the repo; `src/e2e` is ignored)
 - `bun audit` -- npm advisory registry
 - `bun test:e2e` -- Playwright (`src/e2e/**/*.spec.ts`) against `astro preview`
@@ -85,10 +86,10 @@ bun typecheck && bun check && bun test && bun audit && bun test:e2e
 Runs before every production build:
 
 ```
-tsc --noEmit && bunx astro check
+bun typecheck
 ```
 
-This validates types and Astro templates. The deploy workflow does not replace `bun run vet`.
+This runs `tsrs --noEmit --runExternalCode`. The deploy workflow does not replace `bun run vet`.
 
 ## Testing Opportunities
 
