@@ -33,22 +33,22 @@
 		"@tailwindcss/vite": "^4.3.5"
 	},
 	"devDependencies": {
-		"@astrojs/ts-content-mapper": "^0.2.0",
+		"@astrojs/ts-content-mapper": "^0.2.1",
 		"@axe-core/playwright": "^4.14.1",
-		"@changesets/cli": "^3.1.0",
+		"@changesets/cli": "^3.2.0",
 		"@happy-dom/global-registrator": "^21.0.4",
-		"@playwright/test": "^1.65.2",
-		"@types/bun": "^1.4.5",
+		"@playwright/test": "^1.66.1",
+		"@types/bun": "^1.5.0",
 		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
-		"astro": "^7.4.14",
-		"caniuse-lite": "^1.0.30001829",
+		"astro": "^7.5.3",
+		"caniuse-lite": "^1.0.30001835",
 		"happy-dom": "^21.0.4",
 		"oxfmt": "0.81.0",
 		"oxlint": "1.96.0",
 		"portless": "^0.18.1",
 		"tailwindcss": "^4.3.5",
 		"tsrs": "7.1.0-beta.tsrs6",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	},
 	"overrides": {
 		"ajv": ">=8.20.0",
