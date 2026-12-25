@@ -5,10 +5,10 @@
 - **Dev**: `bun run dev` or `bun run start` (`scripts/run-portless.ts` → portless → https://pendragon-coding.localhost)
 - **Dev (direct)**: `bun run dev:app` or `PORTLESS=0 bun run dev:app` (Astro only, no proxy)
 - **Build**: `bun run build` (includes type checking)
-- **Lint**: `bun run lint` (oxlint auto-fix)
-- **Format**: `bun run format` (oxfmt)
-- **Check**: `bun run check` (read-only `oxlint` + `oxfmt --check`)
-- **Fix**: `bun run fix` (`oxlint --fix` + `oxfmt`)
+- **Lint**: `bun run lint` (`bun lint --no-script --fix`)
+- **Format**: `bun run format` (`bun fmt`)
+- **Check**: `bun run check` (read-only `bun lint --no-script` + `bun fmt --check`)
+- **Fix**: `bun run fix` (`bun lint --no-script --fix` + `bun fmt`)
 - **Test all**: `bun run test`
 - **Test single**: `bun test tests/filename.test.ts`
 - **Test watch**: `bun run test:watch`

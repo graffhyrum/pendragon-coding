@@ -1,5 +1,5 @@
 ---
-'pendragon-coding': patch
+'pendragon-coding': minor
 ---
 
-Clean up session leftovers and update Bun requirement to `1.5.x`: clear the four `oxlint` warnings in `src/e2e/theme-contrast.spec.ts` by importing `Page` as a type and sharing module-level `luminance`/`contrastRatio` helpers, remove the stray `---` line in `CHANGELOG.md` under `2.10.0`, upgrade `actions/setup-node` to `v7` and `nwtgck/actions-netlify` to `v4.0` (Node 24 runtime), align `AGENTS.md` command docs with the check-only quality gate, pin `.bun-version` to `1.5.0` (used by `ci.yml` via `bun-version-file`), require Bun `>=1.5.0` in `engines` and `.agents/environment.json`, and bump `@types/bun` to `^1.5.0`.
+Clean up session leftovers, require Bun `1.5.x`, and swap type checking, linting, and formatting to Bun 1.5's built-in `bun check`, `bun lint`, and `bun fmt` (removing `oxfmt`, `oxlint`, `tsrs`, and `@typescript/native-preview` from `devDependencies` while keeping `.oxlintrc.json` and `.oxfmtrc.json` as shared configs). Also clears the four `oxlint` warnings in `src/e2e/theme-contrast.spec.ts`, removes the stray `---` line in `CHANGELOG.md` under `2.10.0`, upgrades `actions/setup-node` to `v7` and `nwtgck/actions-netlify` to `v4.0`, and aligns `AGENTS.md` and docs with the Bun 1.5 toolchain.
