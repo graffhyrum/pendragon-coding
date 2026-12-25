@@ -1,4 +1,4 @@
 [test]
-root = "src"
-pathIgnorePatterns = ["**/e2e/**"]
+root = "."
+pathIgnorePatterns = ["**/e2e/**", "**/node_modules/**", "**/dist/**"]
 preload = ["./src/scripts/happydom.ts"]

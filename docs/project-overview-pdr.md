@@ -84,7 +84,7 @@ The site showcases Joshua Pendragon's professional experience as a Software Deve
 - oxlint's `correctness` and `suspicious` categories plus the `typescript`, `unicorn`, and `oxc` plugins cover the project's needs without a monolithic "recommended" preset.
 - Configuration is split into `.oxlintrc.json` (linter) and `.oxfmtrc.json` (formatter). The project uses tabs for indentation and single quotes for strings.
 
-**Consequence**: The `check` script runs oxlint (with `--fix`) then oxfmt in sequence. oxfmt handles import sorting and Tailwind class sorting natively.
+**Consequence**: The `check` script runs oxlint without `--fix`, then `oxfmt --check`. `bun run fix` writes both. oxfmt handles import sorting and Tailwind class sorting natively.
 
 ### PDR-5: ContentTemplate pattern over a CMS
 

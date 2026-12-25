@@ -22,7 +22,8 @@ Core scripts (package.json)
 - bun run preview — Serves the built site locally from dist/.
 - bun run format — bunx oxfmt .
 - bun run lint — bunx oxlint --ignore-path .gitignore --fix . (autofixes where safe).
-- bun run check — bunx oxlint --ignore-path .gitignore --fix . && bunx oxfmt . (combined checks with writes).
+- bun run check — bunx oxlint --ignore-path .gitignore . && bunx oxfmt --check . (read-only).
+- bun run fix — bunx oxlint --ignore-path .gitignore --fix . && bunx oxfmt . (writes).
 - bun run add_changeset — bunx changeset (start a changeset entry).
 - bun run version — bunx changeset version (apply versions/changelogs).
 
