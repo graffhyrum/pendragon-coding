@@ -72,7 +72,7 @@ Runs the full quality suite:
 bun typecheck && bun check && bun check:color && bun test && bun audit && bun test:e2e
 ```
 
-- `bun typecheck` -- TypeScript compiler check (`tsrs --noEmit --runExternalCode`)
+- `bun typecheck` -- generates `.astro` content types and runs TypeScript compiler check (`bunx astro sync && tsrs --noEmit --runExternalCode`)
 - `bun check` -- oxlint without `--fix`, then `oxfmt --check`
 - `bun check:color` -- color token ratchet (`scripts/check-color-tokens.ts`)
 - `bun test` -- unit tests (`bunfig.toml` root is the repo; `src/e2e` is ignored)
@@ -89,7 +89,7 @@ Runs before every production build:
 bun typecheck
 ```
 
-This runs `tsrs --noEmit --runExternalCode`. The deploy workflow does not replace `bun run vet`.
+This runs `bunx astro sync && tsrs --noEmit --runExternalCode`. The deploy workflow does not replace `bun run vet`.
 
 ## Testing Opportunities
 
