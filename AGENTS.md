@@ -142,6 +142,7 @@ Vendored from [vercel-labs/portless](https://github.com/vercel-labs/portless/tre
 - Prefer Bun/TypeScript scripts over PowerShell for repo maintenance that calls GitHub APIs or must run on Windows without a full git checkout
 - Theme-aware UI should use light-first base styles with `dark:` overrides on shared surfaces (cards, controls), not dark-only palettes that ignore `html.dark`
 - Cursor `stop` hook runs `bun vet` as a session quality gate; treat vet failures as blocking before ending a session
+- When asked to "babysit" a PR, treat it as authorization to complete the full loop: watch checks and reviews, fix valid feedback (commit, push, verify, reply, resolve) or reply explaining why invalid feedback is skipped and resolve the thread, repeat until all threads are resolved and checks allow merging, then merge using the repo's convention
 
 ## Learned Workspace Facts
 
