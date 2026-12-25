@@ -10,7 +10,7 @@ A portfolio website for Joshua Pendragon (SDET), built with Astro. Features a bl
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) canary (`.bun-version`). JavaScript runtime and package manager.
+- [Bun](https://bun.sh/) 1.5+ (`.bun-version`, `engines.bun` is `>=1.5.0`). JavaScript runtime and package manager.
 - [Node.js](https://nodejs.org/) 24+ (Astro's CLI and the portless dev proxy; `engines.node` is `>=24`).
 - OpenSSL (Windows: `winget install -e --id ShiningLight.OpenSSL.Dev`; the installer often does **not** add `C:\Program Files\OpenSSL-Win64\bin` to PATH — `bun run dev` prepends it automatically, or add it permanently and restart the terminal)
 
