@@ -6,7 +6,7 @@
 		"dev": "bun scripts/run-portless.ts",
 		"dev:app": "bunx astro dev",
 		"start": "bun scripts/run-portless.ts",
-		"typecheck": "tsrs --noEmit --runExternalCode",
+		"typecheck": "bunx astro sync && tsrs --noEmit --runExternalCode",
 		"prebuild": "bun typecheck",
 		"build": "bunx astro build",
 		"preview": "bunx astro preview",

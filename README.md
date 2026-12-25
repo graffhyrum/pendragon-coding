@@ -34,7 +34,7 @@ bun run vet
 
 `bun run vet` is the single gate. It runs, in order:
 
-1. `bun typecheck` — `tsrs --noEmit --runExternalCode`
+1. `bun typecheck` — `bunx astro sync && tsrs --noEmit --runExternalCode`
 2. `bun check` — oxlint without `--fix`, then `oxfmt --check`
 3. `bun check:color` — `scripts/check-color-tokens.ts`
 4. `bun test` — unit tests

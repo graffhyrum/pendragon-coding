@@ -167,7 +167,7 @@ import headshot from '@assets/headshot.webp';
 bun vet
 ```
 
-Runs the full quality pipeline in sequence: `tsrs --noEmit --runExternalCode`, then oxlint without `--fix` and `oxfmt --check`, then `bun check:color`, `bun test`, `bun audit`, and Playwright. The gate does not rewrite files. Use `bun run fix` to write lint and format fixes.
+Runs the full quality pipeline in sequence: `bunx astro sync && tsrs --noEmit --runExternalCode`, then oxlint without `--fix` and `oxfmt --check`, then `bun check:color`, `bun test`, `bun audit`, and Playwright. The gate does not rewrite files. Use `bun run fix` to write lint and format fixes.
 
 ## Changeset Workflow
 

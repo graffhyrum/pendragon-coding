@@ -85,7 +85,7 @@ The `prebuild` script runs automatically before `bun run build`:
 bun typecheck
 ```
 
-- `bun typecheck` (`tsrs --noEmit --runExternalCode`) -- TypeScript type checking without emitting files
+- `bun typecheck` (`bunx astro sync && tsrs --noEmit --runExternalCode`) -- generates `.astro` content types and runs TypeScript type checking without emitting files
 
 If this check fails, the build aborts and the deploy does not proceed.
 
