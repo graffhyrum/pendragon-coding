@@ -6,17 +6,17 @@
 		"dev": "bun scripts/run-portless.ts",
 		"dev:app": "bunx astro dev",
 		"start": "bun scripts/run-portless.ts",
-		"typecheck": "bunx astro sync && tsrs --noEmit --runExternalCode",
+		"typecheck": "bunx astro sync && bun check --no-script --runExternalCode",
 		"prebuild": "bun typecheck",
 		"build": "bunx astro build",
 		"preview": "bunx astro preview",
 		"astro": "bunx astro",
 		"add_changeset": "bunx changeset",
 		"version": "bunx changeset version",
-		"format": "bunx oxfmt .",
-		"lint": "bunx oxlint --ignore-path .gitignore --fix .",
-		"fix": "bunx oxlint --ignore-path .gitignore --fix . && bunx oxfmt .",
-		"check": "bunx oxlint --ignore-path .gitignore . && bunx oxfmt --check .",
+		"format": "bun fmt .",
+		"lint": "bun lint --no-script --ignore-path .gitignore --fix .",
+		"fix": "bun lint --no-script --ignore-path .gitignore --fix . && bun fmt .",
+		"check": "bun lint --no-script --ignore-path .gitignore . && bun fmt --check .",
 		"check:color": "bun scripts/check-color-tokens.ts",
 		"test": "bun test",
 		"test:watch": "bun test --watch",
@@ -38,16 +38,12 @@
 		"@changesets/cli": "^3.1.0",
 		"@happy-dom/global-registrator": "^21.0.4",
 		"@playwright/test": "^1.65.2",
-		"@types/bun": "^1.4.5",
-		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
+		"@types/bun": "^1.5.0",
 		"astro": "^7.4.14",
 		"caniuse-lite": "^1.0.30001829",
 		"happy-dom": "^21.0.4",
-		"oxfmt": "0.81.0",
-		"oxlint": "1.96.0",
 		"portless": "^0.18.1",
 		"tailwindcss": "^4.3.5",
-		"tsrs": "7.1.0-beta.tsrs6",
 		"typescript": "^7.0.2"
 	},
 	"overrides": {
@@ -72,6 +68,7 @@
 		"yaml": ">=2.8.3"
 	},
 	"engines": {
+		"bun": ">=1.5.0",
 		"node": ">=24"
 	},
 	"portless": {

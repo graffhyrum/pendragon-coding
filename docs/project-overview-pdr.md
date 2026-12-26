@@ -23,7 +23,7 @@ The site showcases Joshua Pendragon's professional experience as a Software Deve
 | TypeScript              | ^5.9.3        | Static typing                                       |
 | @typescript/native-prev | ^7.0.0-dev    | Native TS type checker (`tsgo`) for faster prebuild |
 | Bun                     | (runtime)     | JavaScript runtime, package manager, test runner    |
-| @types/bun              | ^1.3.5        | Type definitions for Bun APIs                       |
+| @types/bun              | ^1.5.0        | Type definitions for Bun APIs                       |
 | oxlint + oxfmt          | 1.57.0/0.42.0 | Linter and formatter (OXC toolchain)                |
 | @changesets/cli         | ^2.29.8       | Versioning and changelog generation                 |
 | @astrojs/check          | ^0.9.6        | Astro template type checking                        |

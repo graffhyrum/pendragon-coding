@@ -108,9 +108,10 @@ describe('checkStaged', () => {
 			'export const value = 1;\n',
 			'export const value = 1;\n',
 		]);
-		expect(calls[0]?.[0]).toBe('oxlint');
+		expect(calls[0]?.[0]).toBe('lint');
+		expect(calls[0]).toContain('--no-script');
 		expect(calls[0]).not.toContain('--fix');
-		expect(calls[1]?.[0]).toBe('oxfmt');
+		expect(calls[1]?.[0]).toBe('fmt');
 		expect(calls[1]).toContain('--check');
 	});
 
@@ -179,7 +180,7 @@ async function check(dir: string): Promise<number> {
 			};
 		},
 		run: async (bin, args) => {
-			const proc = Bun.spawn(['bunx', bin, ...args], {
+			const proc = Bun.spawn(['bun', bin, ...args], {
 				stdout: 'pipe',
 				stderr: 'pipe',
 			});

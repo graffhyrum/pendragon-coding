@@ -1,16 +1,31 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 const SELECTORS = ['h1', 'header p', 'nav a', 'footer a'];
 
-async function minContrast(
-	page: import('@playwright/test').Page,
-): Promise<number> {
-	return page.evaluate((selectors) => {
+type Rgb = [number, number, number];
+
+function luminance(rgb: Rgb): number {
+	const [r, g, b] = rgb.map((v) => {
+		const c = v / 255;
+		return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+	});
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrastRatio(a: Rgb, b: Rgb): number {
+	const l1 = luminance(a);
+	const l2 = luminance(b);
+	return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+async function minContrast(page: Page): Promise<number> {
+	const pairs = await page.evaluate((selectors) => {
 		const canvas = document.createElement('canvas');
 		canvas.width = 1;
 		canvas.height = 1;
 		const ctx = canvas.getContext('2d')!;
-		const toRgb = (color: string): number[] => {
+		const toRgb = (color: string): Rgb => {
 			ctx.clearRect(0, 0, 1, 1);
 			ctx.fillStyle = '#000';
 			ctx.fillStyle = color;
@@ -18,14 +33,7 @@ async function minContrast(
 			const data = ctx.getImageData(0, 0, 1, 1).data;
 			return [data[0], data[1], data[2]];
 		};
-		const luminance = (rgb: number[]): number => {
-			const [r, g, b] = rgb.map((v) => {
-				const c = v / 255;
-				return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-			});
-			return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-		};
-		const backgroundOf = (el: Element): number[] => {
+		const backgroundOf = (el: Element): Rgb => {
 			let current: Element | null = el;
 			while (current) {
 				const color = getComputedStyle(current).backgroundColor;
@@ -36,26 +44,29 @@ async function minContrast(
 			}
 			return [255, 255, 255];
 		};
-		let worst = Infinity;
+		const result: Array<[Rgb, Rgb]> = [];
 		for (const selector of selectors) {
 			const el = document.querySelector(selector);
 			if (!el) continue;
-			const fg = luminance(toRgb(getComputedStyle(el).color));
-			const bg = luminance(backgroundOf(el));
-			const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-			worst = Math.min(worst, ratio);
+			result.push([toRgb(getComputedStyle(el).color), backgroundOf(el)]);
 		}
-		return Math.round(worst * 100) / 100;
+		return result;
 	}, SELECTORS);
+
+	let worst = Infinity;
+	for (const [fg, bg] of pairs) {
+		worst = Math.min(worst, contrastRatio(fg, bg));
+	}
+	return Math.round(worst * 100) / 100;
 }
 
-async function cardBorder(page: import('@playwright/test').Page) {
-	return page.evaluate(() => {
+async function cardBorder(page: Page) {
+	const result = await page.evaluate(() => {
 		const canvas = document.createElement('canvas');
 		canvas.width = 1;
 		canvas.height = 1;
 		const ctx = canvas.getContext('2d')!;
-		const toRgb = (color: string): number[] => {
+		const toRgb = (color: string): Rgb => {
 			ctx.clearRect(0, 0, 1, 1);
 			ctx.fillStyle = '#000';
 			ctx.fillStyle = color;
@@ -63,27 +74,18 @@ async function cardBorder(page: import('@playwright/test').Page) {
 			const data = ctx.getImageData(0, 0, 1, 1).data;
 			return [data[0], data[1], data[2]];
 		};
-		const luminance = (rgb: number[]): number => {
-			const [r, g, b] = rgb.map((v) => {
-				const c = v / 255;
-				return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-			});
-			return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-		};
 		const card = document.querySelector('.card-chrome') as HTMLElement;
 		const styles = getComputedStyle(card);
-		const border = luminance(toRgb(styles.borderTopColor));
-		const surface = luminance(toRgb(styles.backgroundColor));
 		return {
 			color: styles.borderTopColor,
-			ratio:
-				Math.round(
-					((Math.max(border, surface) + 0.05) /
-						(Math.min(border, surface) + 0.05)) *
-						100,
-				) / 100,
+			border: toRgb(styles.borderTopColor),
+			surface: toRgb(styles.backgroundColor),
 		};
 	});
+	return {
+		color: result.color,
+		ratio: Math.round(contrastRatio(result.border, result.surface) * 100) / 100,
+	};
 }
 
 test('card borders toggle with the theme and keep 3:1 non-text contrast', async ({

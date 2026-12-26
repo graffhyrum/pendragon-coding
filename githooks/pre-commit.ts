@@ -56,6 +56,7 @@ export function isFormatPath(path: string): boolean {
 
 export function lintArgs(configDir: string, files: string[]): string[] {
 	return [
+		'--no-script',
 		'--config',
 		join(configDir, '.oxlintrc.json'),
 		'--ignore-path',
@@ -94,7 +95,7 @@ export async function checkStaged(deps: {
 		}
 		if (lint.length > 0) {
 			const code = await deps.run(
-				'oxlint',
+				'lint',
 				lintArgs(
 					deps.configDir,
 					lint.map((path) => written.get(path) ?? path),
@@ -104,7 +105,7 @@ export async function checkStaged(deps: {
 		}
 		if (format.length > 0) {
 			const code = await deps.run(
-				'oxfmt',
+				'fmt',
 				formatArgs(
 					deps.configDir,
 					format.map((path) => written.get(path) ?? path),
@@ -156,7 +157,7 @@ function git(cwd: string, args: string[]): CommandResult {
 }
 
 async function run(bin: string, args: string[]): Promise<number> {
-	const proc = Bun.spawn(['bunx', bin, ...args], {
+	const proc = Bun.spawn(['bun', bin, ...args], {
 		stdin: 'inherit',
 		stdout: 'inherit',
 		stderr: 'inherit',

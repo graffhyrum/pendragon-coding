@@ -151,15 +151,15 @@ import headshot from '@assets/headshot.webp';
 
 ### Individual Commands
 
-| Command                 | Purpose                                 |
-| ----------------------- | --------------------------------------- |
-| `bun run format`        | Format code with oxfmt                  |
-| `bun run lint`          | Lint and auto-fix with oxlint           |
-| `bun run fix`           | Write oxlint fixes and oxfmt formatting |
-| `bun run check`         | oxlint without `--fix`, `oxfmt --check` |
-| `bun run test`          | Run tests with Bun's test runner        |
-| `bun run test:watch`    | Tests in watch mode                     |
-| `bun run test:coverage` | Tests with coverage reporting           |
+| Command                 | Purpose                                       |
+| ----------------------- | --------------------------------------------- |
+| `bun run format`        | Format code with `bun fmt`                    |
+| `bun run lint`          | Lint and auto-fix with `bun lint --no-script` |
+| `bun run fix`           | Write `bun lint --fix` and `bun fmt` changes  |
+| `bun run check`         | `bun lint --no-script`, `bun fmt --check`     |
+| `bun run test`          | Run tests with Bun's test runner              |
+| `bun run test:watch`    | Tests in watch mode                           |
+| `bun run test:coverage` | Tests with coverage reporting                 |
 
 ### Combined Verification
 
@@ -167,7 +167,7 @@ import headshot from '@assets/headshot.webp';
 bun vet
 ```
 
-Runs the full quality pipeline in sequence: `bunx astro sync && tsrs --noEmit --runExternalCode`, then oxlint without `--fix` and `oxfmt --check`, then `bun check:color`, `bun test`, `bun audit`, and Playwright. The gate does not rewrite files. Use `bun run fix` to write lint and format fixes.
+Runs the full quality pipeline in sequence: `bunx astro sync && bun check --no-script --runExternalCode`, then `bun lint --no-script` (no `--fix`) and `bun fmt --check`, then `bun check:color`, `bun test`, `bun audit`, and Playwright. The gate does not rewrite files. Use `bun run fix` to write lint and format fixes.
 
 ## Changeset Workflow
 

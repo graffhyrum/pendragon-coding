@@ -70,12 +70,12 @@ flowchart TD
 
 ### ci.yml
 
-| Field       | Value                                                                                                                                                                     |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Trigger** | Push to `main`, and manual `workflow_dispatch`. No pull-request trigger.                                                                                                  |
-| **Runner**  | Ubuntu latest                                                                                                                                                             |
-| **Steps**   | Checkout -> Setup Node 24 -> Setup Bun canary -> `bun install --frozen-lockfile` -> Playwright Chromium -> `bun run vet` (check-only: no `oxlint --fix`, `oxfmt --check`) |
-| **Deploy**  | None. This workflow does not call `deploy.yml`.                                                                                                                           |
+| Field       | Value                                                                                                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Trigger** | Push to `main`, and manual `workflow_dispatch`. No pull-request trigger.                                                                                                                   |
+| **Runner**  | Ubuntu latest                                                                                                                                                                              |
+| **Steps**   | Checkout -> Setup Node 24 -> Setup Bun (`.bun-version`) -> `bun install --frozen-lockfile` -> Playwright Chromium -> `bun run vet` (check-only: `bun lint --no-script`, `bun fmt --check`) |
+| **Deploy**  | None. This workflow does not call `deploy.yml`.                                                                                                                                            |
 
 ## Pre-build Checks
 
@@ -85,7 +85,7 @@ The `prebuild` script runs automatically before `bun run build`:
 bun typecheck
 ```
 
-- `bun typecheck` (`bunx astro sync && tsrs --noEmit --runExternalCode`) -- generates `.astro` content types and runs TypeScript type checking without emitting files
+- `bun typecheck` (`bunx astro sync && bun check --no-script --runExternalCode`) -- generates `.astro` content types and runs Bun's native TypeScript type checker
 
 If this check fails, the build aborts and the deploy does not proceed.
 

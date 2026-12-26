@@ -26,7 +26,6 @@
 - ece925e: Upgrade development dependencies to latest versions (Astro, oxfmt, oxlint, happy-dom, caniuse-lite), keep TypeScript on v6 for Astro compatibility, and switch type checking to `tsrs` (covering `.astro` files via content mapper) so `bun vet` stays green.
 - 756f136: Upgrade development dependencies (Astro, TypeScript, oxfmt, oxlint, Vite, and related packages) to latest versions.
 - 9e992bb: Fix vet pipeline: pin TypeScript to v6 for Astro compatibility; keep Playwright web server alive; avoid noisy connection errors in integration tests.
-  ---
 
 ## 2.9.2
 
