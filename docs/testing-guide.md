@@ -72,14 +72,14 @@ Runs the full quality suite:
 bun typecheck && bun check && bun check:color && bun test && bun audit && bun test:e2e
 ```
 
-- `bun typecheck` -- generates `.astro` content types and runs TypeScript compiler check (`bunx astro sync && tsrs --noEmit --runExternalCode`)
-- `bun check` -- oxlint without `--fix`, then `oxfmt --check`
+- `bun typecheck` -- generates `.astro` content types and runs Bun's native TypeScript checker (`bunx astro sync && bun check --no-script --runExternalCode`)
+- `bun check` -- `bun lint --no-script` (no `--fix`), then `bun fmt --check`
 - `bun check:color` -- color token ratchet (`scripts/check-color-tokens.ts`)
 - `bun test` -- unit tests (`bunfig.toml` root is the repo; `src/e2e` is ignored)
 - `bun audit` -- npm advisory registry
 - `bun test:e2e` -- Playwright (`src/e2e/**/*.spec.ts`) against `astro preview`
 
-`bun run vet` does not rewrite files. `bun run fix` applies oxlint fixes and oxfmt formatting locally. Pre-commit checks the staged index (`git diff -z`), not the unstaged worktree. Pre-push runs this gate on the local object id from stdin when that push updates the default branch. `.github/workflows/ci.yml` runs `bun run vet` on push to `main` and on `workflow_dispatch`.
+`bun run vet` does not rewrite files. `bun run fix` applies `bun lint --fix` and `bun fmt` locally. Pre-commit checks the staged index (`git diff -z`), not the unstaged worktree. Pre-push runs this gate on the local object id from stdin when that push updates the default branch. `.github/workflows/ci.yml` runs `bun run vet` on push to `main` and on `workflow_dispatch`.
 
 ### `prebuild` (production build)
 
@@ -89,7 +89,7 @@ Runs before every production build:
 bun typecheck
 ```
 
-This runs `bunx astro sync && tsrs --noEmit --runExternalCode`. The deploy workflow does not replace `bun run vet`.
+This runs `bunx astro sync && bun check --no-script --runExternalCode`. The deploy workflow does not replace `bun run vet`.
 
 ## Testing Opportunities
 

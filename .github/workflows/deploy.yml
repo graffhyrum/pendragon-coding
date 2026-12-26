@@ -49,7 +49,7 @@ jobs:
           ref: ${{ steps.checkout_ref.outputs.ref }}
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -65,7 +65,7 @@ jobs:
         run: bun run build
 
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v3.0
+        uses: nwtgck/actions-netlify@v4.0
         with:
           publish-dir: './dist'
           production-deploy: true
